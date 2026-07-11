@@ -1,0 +1,30 @@
+# Your CI/CD pipeline for the sample Rails app in app/.
+#
+# This file lives under pipeline/ (NOT .github/workflows/) on purpose:
+# GitHub must not actually RUN it — the repo's own workflow lints and
+# inspects it instead. Write real, actionlint-clean Actions YAML here.
+#
+# Build it out until scripts/verify.py is green. You need, at minimum:
+#   - an RSpec job that runs in parallel (strategy.matrix)
+#   - a Rubocop job and a Brakeman job
+#   - a Docker build-and-push job that references a registry
+#   - a staging deploy that runs automatically on push to main
+#   - a production deploy gated by manual approval (environment + reviewers)
+#   - Slack notification on failure (if: failure())
+#   - needs: dependencies wiring test -> build -> staging -> production
+#
+# Replace this stub. Delete every TODO before you're done.
+name: App CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: this is only a placeholder lint job. Build out the real pipeline.
+      - name: Placeholder
+        run: echo "replace me with the real pipeline"
